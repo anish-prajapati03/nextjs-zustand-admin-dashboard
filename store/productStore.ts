@@ -11,7 +11,7 @@ interface ProductStore {
 export const useProductStore = create<ProductStore>((set) => ({
   products: [],
 
-  // get products with pagination
+
   fetchProducts: async (limit = 10, skip = 0) => {
     set((state: any) => {
       if (state.products.length > 0 && skip === 0) {
@@ -24,13 +24,13 @@ export const useProductStore = create<ProductStore>((set) => ({
     set({ products: res.data.products });
   },
 
-  // search products
+
   searchProducts: async (query) => {
     const res = await api.get(`/products/search?q=${query}`);
     set({ products: res.data.products });
   },
 
-  // filter by category
+
   filterCategory: async (category) => {
     const res = await api.get(`/products/category/${category}`);
     set({ products: res.data.products });

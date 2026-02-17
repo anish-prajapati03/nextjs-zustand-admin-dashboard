@@ -26,7 +26,7 @@ export default function UsersPage() {
     const [page, setPage] = useState(0);
     const [search, setSearch] = useState("");
 
-    // load users
+
     useEffect(() => {
         fetchUsers(10, page * 10);
     }, [page]);
@@ -35,7 +35,7 @@ export default function UsersPage() {
         <Container>
             <Typography variant="h4">Users List</Typography>
 
-            {/* SEARCH */}
+
             <TextField
                 label="Search user"
                 value={search}
@@ -50,7 +50,7 @@ export default function UsersPage() {
                 Search
             </Button>
 
-            {/* TABLE */}
+
             <Table sx={{ mt: 3 }}>
                 <TableHead>
                     <TableRow>
@@ -80,7 +80,7 @@ export default function UsersPage() {
                 </TableBody>
             </Table>
 
-            {/* PAGINATION */}
+
             <Button
                 variant="outlined"
                 disabled={page === 0}

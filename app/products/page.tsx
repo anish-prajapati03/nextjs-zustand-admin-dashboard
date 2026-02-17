@@ -42,7 +42,7 @@ export default function ProductsPage() {
                 Products
             </Typography>
 
-            {/* SEARCH */}
+
             <TextField
                 label="Search product"
                 value={search}
@@ -55,7 +55,7 @@ export default function ProductsPage() {
             </Button>
 
 
-            {/* CATEGORY FILTER */}
+
             <Select
                 defaultValue=""
                 displayEmpty
@@ -69,8 +69,6 @@ export default function ProductsPage() {
                 <MenuItem value="skincare">Skincare</MenuItem>
             </Select>
 
-            {/* PRODUCT GRID */}
-            {/* PRODUCT GRID */}
             <Grid container spacing={3} sx={{ mt: 2 }}>
                 {products.map((product: any) => (
                     <Grid key={product.id} size={{ xs: 12, sm: 6, md: 3 }}>
@@ -100,7 +98,6 @@ export default function ProductsPage() {
             </Grid>
 
 
-            {/* PAGINATION */}
             <Button
                 variant="outlined"
                 disabled={page === 0}

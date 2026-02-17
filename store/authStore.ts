@@ -11,7 +11,7 @@ interface AuthState {
 export const useAuthStore = create<AuthState>((set) => ({
     token: null,
 
-    // ✅ LOGIN
+
     login: async (username, password) => {
         try {
             const res = await api.post("/auth/login", {
@@ -31,13 +31,13 @@ export const useAuthStore = create<AuthState>((set) => ({
         }
     },
 
-    // ✅ LOGOUT
+
     logout: () => {
         localStorage.removeItem("token");
         set({ token: null });
     },
 
-    // ✅ AUTO LOGIN AFTER REFRESH
+
     loadUserFromStorage: () => {
         if (typeof window === "undefined") return;
 
